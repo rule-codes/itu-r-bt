@@ -41,6 +41,12 @@ import Testing
         #expect(below.quantised() == .init(luma: 0, blue: 0, red: 0))
     }
 
+    @Test(arguments: [(ITU.R.BT.Depth.eight, 255 as UInt16), (.ten, 1023)])
+    func `infinities and no number are quantised to an end of the codes`(depth: ITU.R.BT.Depth, top: UInt16) {
+        let signal = Quarters.Signal(luma: .infinity, blue: -.infinity, red: .nan)
+        #expect(signal.quantised(depth: depth) == .init(luma: top, blue: 0, red: top))
+    }
+
     @Test(arguments: [ITU.R.BT.Range.narrow, .full])
     func `a code read as a signal is quantised to the same code`(range: ITU.R.BT.Range) {
         for value in UInt16(0)...255 {

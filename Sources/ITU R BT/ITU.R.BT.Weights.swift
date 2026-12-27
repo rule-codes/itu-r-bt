@@ -13,5 +13,5 @@ extension ITU.R.BT {
 }
 
 extension ITU.R.BT.Weights {
-    public var total: UInt32 { red + green + blue }
+    public var total: UInt64 { UInt64(red) + UInt64(green) + UInt64(blue) }
 }
