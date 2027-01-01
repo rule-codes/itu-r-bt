@@ -22,7 +22,8 @@ let package = Package(
             name: "ITU R BT",
             dependencies: [
                 .product(name: "ITU R", package: "itu-r")
-            ]
+            ],
+            linkerSettings: [.linkedLibrary("m", .when(platforms: [.linux]))]
         ),
         .testTarget(
             name: "ITU R BT Tests",
