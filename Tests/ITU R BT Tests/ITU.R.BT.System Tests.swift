@@ -1,4 +1,4 @@
-import ITU_R_BT
+import ITU_R_BT_Test_Support
 import Testing
 
 @Suite struct `ITU.R.BT.System Tests` {
@@ -21,5 +21,14 @@ import Testing
         #expect(Largest.weights.total == 3 * UInt64(UInt32.max))
         #expect(Largest.kr == 1.0 / 3)
         #expect(Largest.kb == 1.0 / 3)
+    }
+
+    @Test func `a system keeps the laws of ITU R BT, whatever its weights`() {
+        #expect(ITU.R.BT.Laws.luma(leavesGreenAShare: Eighths.self))
+        #expect(ITU.R.BT.Laws.luma(leavesGreenAShare: Largest.self))
+        for (red, green, blue) in [(0.0, 0.0, 0.0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (0.25, 0.5, 0.75), (1, 1, 1)] {
+            #expect(ITU.R.BT.Laws.signal(returns: ITU.R.BT.Color<Eighths>(red: red, green: green, blue: blue)))
+            #expect(ITU.R.BT.Laws.signal(returns: ITU.R.BT.Color<Largest>(red: red, green: green, blue: blue)))
+        }
     }
 }

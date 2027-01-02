@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "ITU R BT", targets: ["ITU R BT"])
+        .library(name: "ITU R BT", targets: ["ITU R BT"]),
+        .library(name: "ITU R BT Test Support", targets: ["ITU R BT Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/itu-r", branch: "main")
@@ -25,9 +26,17 @@ let package = Package(
             ],
             linkerSettings: [.linkedLibrary("m", .when(platforms: [.linux]))]
         ),
+        .target(
+            name: "ITU R BT Test Support",
+            dependencies: [.target(name: "ITU R BT")],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "ITU R BT Tests",
-            dependencies: [.target(name: "ITU R BT")]
+            dependencies: [
+                .target(name: "ITU R BT"),
+                .target(name: "ITU R BT Test Support"),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
